@@ -1,0 +1,23 @@
+CREATE TABLE clienti (numero_cliente int, nome varchar, cognome varchar, anno_di_nascita int, regione_residenza int)
+
+CREATE TABLE prodotti (id_prodotto int, descrizione varcar, in_produzione boolean, in_commercio boolean, fata_attivazione int, data_disattivazione int)
+
+CREATE TABLE fornitori (numero_fornitore int, denominazione varchar, regione_residenza varchar )
+
+CREATE TABLE fatture (numero_fattura int, tipologia varcar, importo int, iva int, id_cliente int, fata_fattura int, numero_fornitore int)
+
+PRIMAARY KEY AGGIUNTE DOPO:
+
+ALTER TABLE clienti ADD PRIMARY KEY (numero_cliente);
+ALTER TABLE fatture ADD PRIMARY KEY (numero_fattura);
+ALTER TABLE fornitori ADD PRIMARY KEY (numero_fornitore);
+ALTER TABLE prodotti ADD PRIMARY KEY (id_prodotto);
+
+
+ESERCIZI:
+
+Select * from clienti.clienti where nome = ‘Mario’
+
+Select nome, cognome form clienti where anno_di_nascita = 1982
+
+Select count(*) as numero_fatture from fatture where iva = 20
